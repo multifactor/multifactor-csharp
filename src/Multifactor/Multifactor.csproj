@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Multifactor</RootNamespace>
+    <PackageId>Multifactor</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Multifactor</Authors>
+    <Description>Multifactor's SDK for .NET. Install it with: dotnet add package Multifactor</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://multifactor.com/docs</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/multifactor/multifactor-csharp</RepositoryUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- For StartedSession.AttachAsync(page) only: an app that uses Playwright for .NET brings its own. -->
+    <PackageReference Include="Microsoft.Playwright" Version="1.49.0" PrivateAssets="all" />
+  </ItemGroup>
+
+</Project>
