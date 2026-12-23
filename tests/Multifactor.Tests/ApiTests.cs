@@ -164,6 +164,17 @@ public class ApiTests
     }
 
     [SkippableFact]
+    public async Task ACallThatCloudflareRefusesForItsIpAddressIsRateLimitedToo()
+    {
+        Need("MULTIFACTOR_TEST_API_KEY", "MULTIFACTOR_TEST_LIMITED_URL");
+        var limited = new MultifactorClient(new ClientOptions { ApiKey = Key, BaseUrl = Environment.GetEnvironmentVariable("MULTIFACTOR_TEST_LIMITED_URL"), MaxRetries = 0 });
+        var error = await Assert.ThrowsAsync<MultifactorException>(() => limited.Services.ListAsync());
+        Assert.Equal((429, "rate_limited"), (error.Status, error.Code));
+        Assert.Equal($"{ErrorsPage}#rate_limited", error.DocsUrl);
+        Assert.Equal(TimeSpan.FromSeconds(60), error.RetryAfter);
+    }
+
+    [SkippableFact]
     public async Task APortalIsMadeWithItsHalvesByTheSdkAlone()
     {
         Need("MULTIFACTOR_TEST_API_URL", "MULTIFACTOR_TEST_API_KEY");

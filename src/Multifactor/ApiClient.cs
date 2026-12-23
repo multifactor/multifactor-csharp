@@ -351,11 +351,13 @@ public sealed class ApiClient
         {
             // Not the API's shape: below.
         }
+        // One IP address that calls too often is refused before the API, which can then add no code.
+        var limited = status == 429;
         return new MultifactorException(status, new JsonObject
         {
-            ["code"] = $"http_{status}",
+            ["code"] = limited ? "rate_limited" : $"http_{status}",
             ["message"] = $"The API answered {status} without an error of its own.",
-            ["docs_url"] = ErrorsPage,
+            ["docs_url"] = limited ? $"{ErrorsPage}#rate_limited" : ErrorsPage,
         }, wait);
     }
 
