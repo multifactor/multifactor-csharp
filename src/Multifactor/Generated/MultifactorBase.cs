@@ -9,7 +9,7 @@ namespace Multifactor;
 public class MultifactorBase
 {
     /// <summary>The one version of all eight SDKs (sdks/VERSION).</summary>
-    public const string Version = "1.0.2";
+    public const string Version = "1.0.3";
 
     /// <summary>The client the calls go through.</summary>
     public ApiClient Api { get; }
